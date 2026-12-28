@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://nishitwedsdrashti.life',
-  base: '/',
+  site: 'https://niish03.github.io',
+  base: '/DrashtiWedsNishit/',
   vite: {
     plugins: [tailwindcss()]
   }
