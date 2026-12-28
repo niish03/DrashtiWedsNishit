@@ -45,23 +45,23 @@ const { groom, bride } = families;
           </p>
 
           <p class="arch-guest" data-guest hidden>
-            <T en="Dear" gu="સ્નેહી શ્રી" enClass="font-display italic" /> <span data-guest-name></span>,
+            <T en="Dear" gu="સ્નેહી શ્રી" enClass="font-display italic" /> <span class="font-royal" data-guest-name></span>,
           </p>
 
           <p class="arch-invite" data-reveal>
             <T
-              en="With joy, the Methaniya family invites you & your family to the wedding of"
-              gu="મેથાણીયા પરિવાર હરખભેર આપને સહપરિવાર આમંત્રણ પાઠવે છે"
+              en="Dear"
+              gu="સ્નેહી શ્રી"
               enClass="font-serif"
             />
           </p>
 
           <p class="arch-name" data-reveal>
-            <span class="t-en font-royal" lang="en">{couple.groom}</span><span class="t-gu gu font-gu-fancy" lang="gu"><small>ચિ.</small> {couple.groomGuName}</span>
+            <span class="t-en font-royal" lang="en">{couple.bride}</span><span class="t-gu gu font-gu-fancy" lang="gu"><small>ચિ.</small> {couple.brideGuName}</span>
           </p>
           <p class="arch-parents" data-reveal>
-            <T en={`Son of ${groom.parentsEn}`} gu={`${groom.parentsGu}ના સુપુત્ર`} enClass="font-serif" />
-            <T en={groom.villageEn} gu={groom.village} class="arch-village" enClass="font-serif" />
+            <T en={`Daughter of ${bride.parentsEn}`} gu={`${bride.parentsGu}ની સુપુત્રી`} enClass="font-serif" />
+            <T en={bride.villageEn} gu={bride.village} class="arch-village" enClass="font-serif" />
           </p>
 
           <p class="arch-with" data-reveal>
@@ -69,11 +69,11 @@ const { groom, bride } = families;
           </p>
 
           <p class="arch-name" data-reveal>
-            <span class="t-en font-royal" lang="en">{couple.bride}</span><span class="t-gu gu font-gu-fancy" lang="gu"><small>ચિ.</small> {couple.brideGuName}</span>
+            <span class="t-en font-royal" lang="en">{couple.groom}</span><span class="t-gu gu font-gu-fancy" lang="gu"><small>ચિ.</small> {couple.groomGuName}</span>
           </p>
           <p class="arch-parents arch-narrow" data-reveal>
-            <T en={`Daughter of ${bride.parentsEn}`} gu={`${bride.parentsGu}ની સુપુત્રી`} enClass="font-serif" />
-            <T en={bride.villageEn} gu={bride.village} class="arch-village" enClass="font-serif" />
+            <T en={`Son of ${groom.parentsEn}`} gu={`${groom.parentsGu}ના સુપુત્ર`} enClass="font-serif" />
+            {groom.villageEn && <T en={groom.villageEn} gu={groom.village} class="arch-village" enClass="font-serif" />}
           </p>
         </div>
       </div>

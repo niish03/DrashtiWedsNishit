@@ -2,20 +2,22 @@
 import DayDivider from './events/DayDivider.astro';
 import EventStack from './events/EventStack.astro';
 import MandapMuhuratScene from './events/MandapMuhuratScene.astro';
-import HaldiScene from './events/HaldiScene.astro';
 import SwaruchiBhojanScene from './events/SwaruchiBhojanScene.astro';
 import JaanPrasthanScene from './events/JaanPrasthanScene.astro';
 import HastMelapScene from './events/HastMelapScene.astro';
+import EventCard from './events/EventCard.astro';
 import PatolaBorder from './svg/PatolaBorder.astro';
 import T from './T.astro';
-import { days } from '../data/wedding';
+import { days, events } from '../data/wedding';
+
+const kanyaEvent = events.find((event) => event.id === 'kanyasidai')!;
 ---
 <div id="events" class="bg-ivory">
   <EventStack />
   <header class="relative overflow-clip bg-patola px-5 py-4 text-center md:py-6">
     <!-- header bg stays under the bridge layer; its text sits above it so it is never covered -->
     <div class="relative z-[3]">
-      <p class="eyebrow text-gold-pale/80" data-reveal><T en="Two days · Five rituals" gu="બે દિવસ · પાંચ પ્રસંગ" guClass="text-sm tracking-normal" /></p>
+      <p class="eyebrow text-gold-pale/80" data-reveal><T en="Two days · Six rituals" gu="બે દિવસ · છ પ્રસંગ" guClass="text-sm tracking-normal" /></p>
       <h2 class="mt-1 text-[clamp(1.6rem,6.5vw,2.4rem)] font-bold leading-tight text-gold-pale" data-reveal>
         <T en="The Wedding Festivities" gu="શુભ પ્રસંગો" enClass="font-display" guClass="font-gu-fancy gu-flourish gu-glow-dark" />
       </h2>
@@ -25,10 +27,15 @@ import { days } from '../data/wedding';
 
   <DayDivider day={days[0]} index={0} />
   <MandapMuhuratScene />
-  <HaldiScene />
   <SwaruchiBhojanScene />
 
   <DayDivider day={days[1]} index={1} />
   <JaanPrasthanScene />
   <HastMelapScene />
+  <SwaruchiBhojanScene eventId="bhojan2" sectionId="ev-bhojan2" />
+  <section id="ev-kanyasidai" class="bg-sand px-5 py-16" aria-label={kanyaEvent.name}>
+    <div class="mx-auto max-w-xl">
+      <EventCard event={kanyaEvent} />
+    </div>
+  </section>
 </div>

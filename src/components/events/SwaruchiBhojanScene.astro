@@ -4,7 +4,14 @@ import Thali from '../svg/Thali.astro';
 import Diya from '../svg/Diya.astro';
 import Lantern from '../svg/Lantern.astro';
 import { events } from '../../data/wedding';
-const event = events.find((e) => e.id === 'bhojan')!;
+
+interface Props {
+  eventId?: string;
+  sectionId?: string;
+}
+
+const { eventId = 'bhojan', sectionId = 'ev-bhojan' } = Astro.props;
+const event = events.find((e) => e.id === eventId)!;
 
 const bulbs = Array.from({ length: 15 }, (_, i) => {
   const t = i / 14;
@@ -23,7 +30,7 @@ const lanterns = [
 ];
 const diyas = [0.1, 0.7, 0.35, 1.1, 0.5];
 ---
-<section id="ev-bhojan" class="ev bhojan" aria-label={event.name}>
+<section id={sectionId} class="ev bhojan" aria-label={event.name}>
   <div class="ev-stage">
     <div class="layer bhojan-sky" aria-hidden="true">
       <div class="bhojan-stars" data-b="stars"></div>

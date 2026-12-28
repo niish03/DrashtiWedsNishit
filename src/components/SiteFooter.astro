@@ -15,9 +15,13 @@ import { couple, nimantrak, firms } from '../data/wedding';
       <p class="eyebrow text-terracotta"><T en={nimantrak.titleEn} gu={nimantrak.titleGu} guClass="text-sm tracking-normal" /></p>
       {nimantrak.names.map((n) => <p class="mt-1 text-lg text-maroon"><T en={n.en} gu={n.gu} enClass="font-serif text-xl" /></p>)}
       <p class="mt-2 text-sm text-kumkum/75"><T en={nimantrak.addressEn} gu={nimantrak.addressGu} /></p>
-      <a href={`tel:+91${nimantrak.phoneDisplay.replace(/\s/g, '')}`} class="btn-ghost-light mt-4 text-sm">
-        <T en="Call" gu="મો." /> {nimantrak.phoneDisplay}
-      </a>
+      <div class="mt-4 flex flex-wrap justify-center gap-2">
+        {nimantrak.phoneNumbers.map((phone) => (
+          <a href={`tel:+91${phone}`} class="btn-ghost-light text-sm">
+            <T en="Call" gu="મો." /> {phone}
+          </a>
+        ))}
+      </div>
     </div>
 
     <PatolaBorder class="my-8 block" color="#B5532A" accent="#D4AF37" />
@@ -29,6 +33,6 @@ import { couple, nimantrak, firms } from '../data/wedding';
       </ul>
     </div>
 
-    <p class="mt-10 font-royal text-2xl text-terracotta-gradient">{couple.groom} &amp; {couple.bride}</p>
+    <p class="mt-10 font-royal text-2xl text-terracotta-gradient">{couple.bride} &amp; {couple.groom}</p>
   </div>
 </footer>

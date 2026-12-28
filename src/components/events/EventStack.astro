@@ -7,12 +7,16 @@ import AgniKund from '../svg/AgniKund.astro';
 import T from '../T.astro';
 import { days, events } from '../../data/wedding';
 
+const eventSequence = ['mandap', 'bhojan', 'jaan', 'hast', 'bhojan2', 'kanyasidai'];
+const orderedEvents = eventSequence.map((id) => events.find((event) => event.id === id)!);
+
 const sectionIds: Record<string, string> = {
   mandap: 'ev-mandap',
-  haldi: 'ev-haldi',
   bhojan: 'ev-bhojan',
   jaan: 'ev-jaan',
   hast: 'ev-hast',
+  kanyasidai: 'ev-kanyasidai',
+  bhojan2: 'ev-bhojan2',
 };
 const tints: Record<string, string> = {
   mandap: '#5C0A1B',
@@ -35,13 +39,13 @@ const shortDateGu = (label: string) => label.replace(/-\d{4}$/, '');
         <span class="ev-day-rule"></span>
       </div>
     ))}
-    {events.map((e, i) => (
+    {orderedEvents.map((e, i) => (
       <button
         type="button"
         class="ev-chip"
         data-chip={i}
         data-day={e.dayIndex}
-        data-target={sectionIds[e.icon]}
+        data-target={sectionIds[e.id]}
         style={`--tint:${tints[e.icon]}`}
         tabindex="-1"
         aria-hidden="true"

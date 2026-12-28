@@ -13,7 +13,7 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
         <div class="door-img" style={`--door-image: url('${royalDoorUrl}')`}></div>
         <div class="plaque">
           <span class="engraved">
-            <T en={couple.groom} gu={couple.groomGuName} enClass="font-royal" class="engraved-text" />
+            <T en={couple.bride} gu={couple.brideGuName} enClass="font-royal" class="engraved-text" />
           </span>
         </div>
       </div>
@@ -21,7 +21,7 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
         <div class="door-img" style={`--door-image: url('${royalDoorUrl}')`}></div>
         <div class="plaque">
           <span class="engraved">
-            <T en={couple.bride} gu={couple.brideGuName} enClass="font-royal" class="engraved-text" />
+            <T en={couple.groom} gu={couple.groomGuName} enClass="font-royal" class="engraved-text" />
           </span>
         </div>
       </div>
@@ -64,7 +64,7 @@ const royalDoorUrl = assetUrl('/scenes/royal-door.webp');
   <header class="gate-top" data-gate-top>
     <p class="gu invocation">॥ શ્રી ગણેશાય નમઃ ॥</p>
     <p class="gate-welcome" data-gate-welcome hidden>
-      <T en="Welcome," gu="પધારો," enClass="font-serif italic" /> <span data-guest-name></span>
+      <T en="Welcome," gu="પધારો," enClass="font-serif italic" /> <span class="font-royal" data-guest-name></span>
     </p>
   </header>
 

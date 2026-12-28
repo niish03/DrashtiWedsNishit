@@ -5,14 +5,21 @@ import { events, venueById, venueEmbed, venueLink } from '../data/wedding';
 
 const mapVenues = [
   {
-    key: 'ahmedabad',
-    label: 'Ahmedabad',
-    labelGu: 'અમદાવાદ',
-    note: '25 Jan · Haldi & Swaruchi Bhojan',
-    noteGu: '25 જાન્યુ. · હલ્દી અને સ્વરુચિ ભોજન',
-    venue: venueById('palkhi'),
+    key: 'host',
+    label: 'Host address',
+    labelGu: 'અવસરનું આગણું',
+    note: '18, Surajnagar Society',
+    noteGu: '૧૮, સુરજનગર સોસાયટી',
+    venue: venueById('home'),
   },
-  { key: 'unjha', label: 'Unjha', labelGu: 'ઊંઝા', note: '26 Jan · Hast Melap', noteGu: '26 જાન્યુ. · હસ્ત મેળાપ', venue: venueById('namen') },
+  {
+    key: 'venue',
+    label: 'Wedding venue',
+    labelGu: 'શુભ સ્થળ',
+    note: '26 Jan · Hast Melap',
+    noteGu: '26 જાન્યુ. · હસ્ત મેળાપ',
+    venue: venueById('namen'),
+  },
 ];
 ---
 <section id="rsvp" class="scene section-light bg-sand" data-scene aria-labelledby="venues-title">
@@ -112,7 +119,7 @@ const mapVenues = [
         <T en="Confirm via WhatsApp" gu="વોટ્સએપથી જણાવો" />
       </button>
       <p class="mt-3 text-center text-xs text-kumkum/60">
-        <T en="Opens WhatsApp with your RSVP ready to send to the Methaniya family." gu="આપનો જવાબ મેથાણીયા પરિવારને મોકલવા વોટ્સએપ ખુલશે." />
+        <T en="Opens WhatsApp with your RSVP ready to send to the Patel family." gu="આપનો જવાબ પટેલ પરિવારને મોકલવા વોટ્સએપ ખુલશે." />
       </p>
     </form>
     -->
@@ -365,7 +372,7 @@ const mapVenues = [
     const msg = [
       '🙏 જય શ્રી સ્વામિનારાયણ! Jai Shree Swaminarayan!',
       '',
-      '*RSVP — Nishit weds Drashti* 💍',
+      '*RSVP — Drashti weds Nishit* 💍',
       '',
       `👥 Guests: ${count}`,
       ...(note ? ['', `💌 Message: ${note}`] : []),
