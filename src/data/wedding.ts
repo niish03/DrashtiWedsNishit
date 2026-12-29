@@ -179,13 +179,13 @@ export const events: WeddingEvent[] = [
   {
     id: 'mandap',
     name: 'Ganesh Sthapana',
-    nameGu: 'ગણેશ સ્થાપना',
+    nameGu: 'ગણેશ સ્થાપના',
     dayIndex: 0,
     time: '7:00 AM',
     timeGu: 'સવારે 7-00 કલાકે',
     start: '2027-01-25T07:00:00+05:30',
     durationMinutes: 60,
-    venueId: 'namen',
+    venueId: 'home',
     attire: 'Traditional festive wear',
     attireGu: 'પરંપરાગત ઉત્સવી વસ્ત્રો',
     blurb: 'The auspicious Ganesh Sthapana begins the wedding festivities.',
@@ -276,9 +276,9 @@ export const events: WeddingEvent[] = [
 
 export const gallery = [
   { src: '/gallery/1.png', alt: 'Nishit', h: 'tall' },
-  { src: '/gallery/2.png', alt: 'Engagement memories', h: 'short' },
+  { src: '/gallery/8.png', alt: 'Engagement memories', h: 'short' },
   { src: '/gallery/3.png', alt: 'Family moments', h: 'mid' },
-  { src: '/gallery/8.png', alt: 'Drashti', h: 'tall' },
+  { src: '/gallery/2.png', alt: 'Drashti', h: 'tall' },
 ] as const;
 
 export const loveStory = {

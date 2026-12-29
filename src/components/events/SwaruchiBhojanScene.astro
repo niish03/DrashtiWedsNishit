@@ -30,7 +30,7 @@ const lanterns = [
 ];
 const diyas = [0.1, 0.7, 0.35, 1.1, 0.5];
 ---
-<section id={sectionId} class="ev bhojan" aria-label={event.name}>
+<section id={sectionId} class="ev bhojan" data-bhojan-section aria-label={event.name}>
   <div class="ev-stage">
     <div class="layer bhojan-sky" aria-hidden="true">
       <div class="bhojan-stars" data-b="stars"></div>
@@ -115,21 +115,22 @@ const diyas = [0.1, 0.7, 0.35, 1.1, 0.5];
 <script>
   import { sceneTimeline } from '../../scripts/sceneTimeline';
 
-  const sec = document.getElementById('ev-bhojan')!;
-  const b = (k: string) => sec.querySelector<HTMLElement>(`[data-b="${k}"]`)!;
-  const bulbs = sec.querySelectorAll<SVGGElement>('.bulb');
+  document.querySelectorAll<HTMLElement>('[data-bhojan-section]').forEach((sec) => {
+    const b = (k: string) => sec.querySelector<HTMLElement>(`[data-b="${k}"]`)!;
+    const bulbs = sec.querySelectorAll<SVGGElement>('.bulb');
 
-  sceneTimeline(sec, (tl, { f }) => {
-    tl.fromTo(b('stars'), { yPercent: -6 * f }, { yPercent: 6 * f, duration: 1 }, 0)
-      .from(b('lights'), { yPercent: -30, duration: 0.3, ease: 'power2.out' }, 0)
-      .fromTo(b('thali'), { rotate: -90 * f, scale: 0.85 }, { rotate: 120 * f, scale: 1, duration: 1 }, 0);
-    const mid = (bulbs.length - 1) / 2;
-    bulbs.forEach((bulb, i) => {
-      tl.from(bulb, { opacity: 0.12, duration: 0.05 }, 0.1 + Math.abs(i - mid) * 0.02);
-    });
-    sec.querySelectorAll<HTMLElement>('[data-lantern]').forEach((el) => {
-      const s = parseFloat(el.dataset.lantern!) * f;
-      tl.fromTo(el, { y: 220 * s, rotate: -6 }, { y: -260 * s, rotate: 6, duration: 1 }, 0);
+    sceneTimeline(sec, (tl, { f }) => {
+      tl.fromTo(b('stars'), { yPercent: -6 * f }, { yPercent: 6 * f, duration: 1 }, 0)
+        .from(b('lights'), { yPercent: -30, duration: 0.3, ease: 'power2.out' }, 0)
+        .fromTo(b('thali'), { rotate: -90 * f, scale: 0.85 }, { rotate: 120 * f, scale: 1, duration: 1 }, 0);
+      const mid = (bulbs.length - 1) / 2;
+      bulbs.forEach((bulb, i) => {
+        tl.from(bulb, { opacity: 0.12, duration: 0.05 }, 0.1 + Math.abs(i - mid) * 0.02);
+      });
+      sec.querySelectorAll<HTMLElement>('[data-lantern]').forEach((el) => {
+        const s = parseFloat(el.dataset.lantern!) * f;
+        tl.fromTo(el, { y: 220 * s, rotate: -6 }, { y: -260 * s, rotate: 6, duration: 1 }, 0);
+      });
     });
   });
 </script>
