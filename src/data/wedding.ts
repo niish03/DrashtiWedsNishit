@@ -6,7 +6,6 @@ export interface Venue {
   addressGu: string;
   city: 'Ahmedabad' | 'Unjha';
   mapUrl: string;
-  query: string;
 }
 
 export interface WeddingEvent {
@@ -37,8 +36,6 @@ export interface WeddingDay {
   city: string;
   cityGu: string;
 }
-
-const mapsEmbed = (q: string) => `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
 
 export const couple = {
   groom: 'Nishit',
@@ -136,7 +133,6 @@ export const venues: Venue[] = [
     addressGu: 'તપોવન સોસાયટી સામે, ઊંઝા',
     city: 'Unjha',
     mapUrl: 'https://maps.app.goo.gl/7PEarxmGeNqCfmd56',
-    query: '18, Surajnagar Society, Unjha',
   },
   {
     id: 'namen',
@@ -146,12 +142,11 @@ export const venues: Venue[] = [
     addressGu: 'કામલી રોડ, ઊંઝા',
     city: 'Unjha',
     mapUrl: 'https://maps.app.goo.gl/RQ4oNDkBMZbBRDp76',
-    query: 'Namen Mataji Party Plot, Kamli Road, Unjha',
   },
 ];
 
 export const venueById = (id: string) => venues.find((v) => v.id === id)!;
-export const venueEmbed = (v: Venue) => mapsEmbed(v.query);
+export const venueEmbed = (v: Venue) => v.mapUrl;
 export const venueLink = (v: Venue) => v.mapUrl;
 
 export const days: WeddingDay[] = [
